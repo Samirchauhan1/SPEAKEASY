@@ -84,7 +84,7 @@ export default function ExerciseList() {
           {lang === 'hindi' ? 'हिंदी' : 'English'} {category === 'letters' ? 'Sounds' : category === 'words' ? 'Words' : 'Sentences'}
         </h1>
         <p className="text-[var(--color-text-muted)] text-sm font-500 mt-1">
-          Select an exercise to begin.
+          Choose a prompt. Scores and completion labels are examples.
         </p>
       </div>
 

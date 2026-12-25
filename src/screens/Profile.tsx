@@ -5,7 +5,7 @@ export default function Profile() {
 
   return (
     <div className="p-5 pb-24 max-w-lg mx-auto">
-      <h1 className="font-display font-800 text-2xl text-[var(--color-text)] mb-6">Profile</h1>
+      <h1 className="font-display font-800 text-2xl text-[var(--color-text)] mb-6">Sample profile</h1>
 
       <div className="rounded-2xl p-6 mb-5 text-center"
         style={{ background: 'linear-gradient(135deg, var(--color-primary-light), var(--color-accent-lavender-light))', border: '1px solid var(--color-border)' }}>

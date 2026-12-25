@@ -41,8 +41,8 @@ export default function Dashboard() {
   return (
     <div className="p-6 pb-24 max-w-2xl mx-auto">
       <div className="mb-8">
-        <h1 className="font-display font-800 text-3xl text-[var(--color-text)] mb-1">Good morning, Priya</h1>
-        <p className="text-[var(--color-text-muted)] font-500">You have 2 exercises recommended for today.</p>
+        <h1 className="font-display font-800 text-3xl text-[var(--color-text)] mb-1">Practice dashboard</h1>
+        <p className="text-[var(--color-text-muted)] font-500">Demo data · All scores, activity and suggestions are examples.</p>
       </div>
 
       <div className="rounded-2xl p-6 mb-6 flex items-center gap-6"
@@ -53,7 +53,7 @@ export default function Dashboard() {
         </div>
         <div className="flex-1">
           <div className="font-display font-700 text-lg text-[var(--color-text)] mb-1">Overall Progress</div>
-          <div className="text-sm text-[var(--color-text-muted)] font-500 mb-3">You're making steady improvement!</div>
+          <div className="text-sm text-[var(--color-text-muted)] font-500 mb-3">Sample progress across both languages</div>
           <div className="flex gap-4 text-xs">
             <span><strong className="text-[var(--color-text)]">English</strong> <span className="text-[var(--color-text-muted)]">82%</span></span>
             <span><strong className="text-[var(--color-text)]">Hindi</strong> <span className="text-[var(--color-text-muted)]">78%</span></span>

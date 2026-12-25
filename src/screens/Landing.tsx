@@ -30,11 +30,11 @@ export default function Landing() {
         </div>
 
         <h1 className="font-display font-800 text-4xl md:text-5xl text-[var(--color-text)] leading-tight mb-4 max-w-xl">
-          Speech Exercise Therapy.<br />
-          <span style={{ color: 'var(--color-primary)' }}>Guided. Measured. Yours.</span>
+          Practice speaking.<br />
+          <span style={{ color: 'var(--color-primary)' }}>Hindi and English.</span>
         </h1>
         <p className="text-[var(--color-text-muted)] text-lg max-w-md mb-10 leading-relaxed font-500">
-          A bilingual speech therapy platform for Hindi and English, built for focused practice and clear progress tracking.
+          Choose a sound, word or sentence. Listen to the example, speak at your own pace and review the transcript.
         </p>
 
         <button
@@ -42,7 +42,7 @@ export default function Landing() {
           className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl text-white font-display font-700 text-lg transition-all hover:-translate-y-0.5"
           style={{ background: 'var(--color-primary)', boxShadow: '0 6px 20px rgba(107,159,212,0.3)' }}
         >
-          Begin Therapy →
+          Start practice →
         </button>
 
         <div className="flex flex-wrap gap-6 mt-14 text-xs text-[var(--color-text-muted)] font-600 justify-center">
@@ -50,13 +50,13 @@ export default function Landing() {
             <span className="text-[var(--color-accent-green)]">✓</span> Bilingual Hindi & English
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="text-[var(--color-accent-green)]">✓</span> Speech Sound Disorders
+            <span className="text-[var(--color-accent-green)]">✓</span> Spoken examples
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="text-[var(--color-accent-green)]">✓</span> SIH1334 Certified
+            <span className="text-[var(--color-accent-green)]">✓</span> Keyboard controls
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="text-[var(--color-accent-green)]">✓</span> Progress Tracking
+            <span className="text-[var(--color-accent-green)]">✓</span> Browser transcription
           </span>
         </div>
       </main>

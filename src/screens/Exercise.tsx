@@ -48,25 +48,12 @@ function getSpeechErrorMessage(error: string) {
     case 'audio-capture':
       return 'No microphone was found. Connect a microphone, then try again.'
     case 'network':
-      return 'Live transcription could not connect. Brave may block this service; try Chrome or Edge, or turn off Brave Shields for this site. Your audio recording can still be saved.'
+      return 'Live transcription could not connect. Check your connection or try another browser.'
     case 'language-not-supported':
-      return 'Live transcription is not available for this language in your browser. Your audio recording can still be saved.'
+      return 'Live transcription is not available for this language in your browser.'
     default:
-      return 'Live transcription is unavailable right now. Your audio recording can still be saved.'
+      return 'Live transcription is unavailable right now.'
   }
-}
-
-function getRecordingErrorMessage(error: unknown) {
-  if (error instanceof DOMException) {
-    if (error.name === 'NotAllowedError') {
-      return 'Microphone access was blocked, so audio could not be saved. Allow microphone access and try again.'
-    }
-    if (error.name === 'NotFoundError') {
-      return 'No microphone was found. Connect one and try again.'
-    }
-  }
-
-  return 'Your audio could not be saved in this browser. Try Chrome or Edge and allow microphone access.'
 }
 
 export default function Exercise() {
@@ -86,29 +73,15 @@ export default function Exercise() {
   const [transcript, setTranscript] = useState('')
   const [interimTranscript, setInterimTranscript] = useState('')
   const [speechError, setSpeechError] = useState<string | null>(null)
-  const [recordingError, setRecordingError] = useState<string | null>(null)
-  const [playbackError, setPlaybackError] = useState<string | null>(null)
-  const [recordingUrl, setRecordingUrl] = useState<string | null>(null)
   const [isListening, setIsListening] = useState(false)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const recognitionRef = useRef<SpeechRecognition | null>(null)
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
-  const mediaStreamRef = useRef<MediaStream | null>(null)
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
   const recordingRef = useRef(false)
   const finalTranscriptRef = useRef('')
-  const recordingUrlRef = useRef<string | null>(null)
   const recognitionSessionRef = useRef(0)
-  const recordingSessionRef = useRef(0)
 
-  const speechRecognitionSupported =
-    typeof window !== 'undefined' &&
-    Boolean(window.SpeechRecognition || window.webkitSpeechRecognition)
-  const localRecordingSupported =
-    typeof navigator !== 'undefined' &&
-    Boolean(navigator.mediaDevices?.getUserMedia) &&
-    typeof MediaRecorder !== 'undefined'
-  const canRecord = speechRecognitionSupported || localRecordingSupported
+  const speechRecognitionSupported = typeof window !== 'undefined' && Boolean(window.SpeechRecognition || window.webkitSpeechRecognition)
 
   const playAudio = () => {
     const textToSpeak = pronunciationText
@@ -240,6 +213,7 @@ export default function Exercise() {
     setIsListening(false)
     setInterimTranscript('')
     stopRecognition()
+    setStage('review')
     setRecorded(true)
     setAttempts(a => a + 1)
   }
@@ -270,7 +244,7 @@ export default function Exercise() {
     }
   }, [])
 
-  const submit = () => navigate('/result')
+  const submit = () => navigate('/result', { state: { prompt: data.label, attempts } })
   const tryAgain = () => {
     recognitionSessionRef.current += 1
     stopRecognition()
@@ -397,7 +371,7 @@ export default function Exercise() {
               Your Turn to Speak
             </p>
             <p className="text-sm text-[var(--color-text-muted)] font-500">
-              Press record and clearly say the sound.
+              Hold the microphone button or focus it and hold Space or Enter. Your browser may send audio to its speech service. SpeakEasy does not save audio.
             </p>
           </div>
 
@@ -421,6 +395,7 @@ export default function Exercise() {
 
           <button
             type="button"
+            aria-label="Hold to record"
             disabled={!speechRecognitionSupported}
             onPointerDown={handleRecordPointerDown}
             onPointerUp={handleRecordPointerUp}
@@ -474,23 +449,23 @@ export default function Exercise() {
         </div>
       )}
 
-      {(stage === 'record' && recorded) && (
+      {(stage === 'review' && recorded) && (
         <div className="flex flex-col gap-4">
           <div className="rounded-2xl p-5" style={{ background: 'var(--color-accent-green-light)' }}>
             <p className="font-700 text-sm text-[var(--color-accent-green)] mb-3">
-              Practice captured
+              Review your attempt
             </p>
             <div className="rounded-xl p-4" style={{ background: 'white', border: '1px solid var(--color-border)' }}>
               <p className="text-xs font-700 mb-1" style={{ color: 'var(--color-text-muted)' }}>Recognised speech</p>
               <p className="font-600 text-sm text-[var(--color-text)]" aria-live="polite">
-                {transcript || 'No speech was recognised. Try again and speak clearly into your microphone.'}
+                {speechError || transcript || 'No speech was recognised. Try again and speak clearly into your microphone.'}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 text-xs text-[var(--color-text-muted)] font-500">
             <div className="w-2 h-2 rounded-full" style={{ background: 'var(--color-accent-green)' }} />
-            Attempt {attempts} recorded
+            Attempt {attempts}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
